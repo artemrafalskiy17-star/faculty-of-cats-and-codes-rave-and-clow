@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Факультет Котів та Кодів</title>
+<meta name="description" content="Вісім студентів курсу Data Analytics: історії, SMART-цілі, цінності та магічний консиліум.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700&family=Philosopher:wght@400;700&display=swap">
+<style>
+/* Layout: нічне небо над замком, довгий сторінковий скрол; студенти як колекційні картки з кольором дому, текст на пергаменті */
+:root {
+  --bg: #eef0f6;
+  --bg-2: #e2e6f0;
+  --surface: #fbf8ef;
+  --surface-2: #f2ecdb;
+  --fg: #141a33;
+  --muted: #4c5575;
+  --line: #c9cfe0;
+  --gold: #8a5f0d;
+  --gold-soft: #e9d49a;
+  --ink-on-gold: #1a1405;
+  --header-bg: rgba(238,240,246,.92);
+  --shadow: 0 10px 30px rgba(20,26,51,.14);
+  --glow1: rgba(120,100,220,.16); --glow2: rgba(70,140,220,.14); --glow3: rgba(230,180,90,.2); --fog: rgba(90,100,160,.07);
+  --owl: #f4efe2; --owl-stroke: #7a6535;
+  --gryf: #b3402f; --raven: #3d63b5; --huff: #b98a14; --slyth: #2f8a5a;
+  --font-display: "Philosopher", "Georgia", serif;
+  --font-body: "Alegreya", "Georgia", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1024; --bg-2: #101834; --surface: #1a1f3a; --surface-2: #222848;
+    --fg: #ecebf5; --muted: #a9aecb; --line: #2b3358; --gold: #e8bf62; --gold-soft: #5a4716;
+    --ink-on-gold: #1a1405; --header-bg: rgba(10,16,36,.92); --shadow: 0 12px 34px rgba(0,0,0,.45);
+    --glow1: rgba(100,76,200,.34); --glow2: rgba(30,90,180,.3); --glow3: rgba(214,160,64,.16); --fog: rgba(150,170,235,.07);
+    --gryf: #d2604d; --raven: #6f93dd; --huff: #e0b23c; --slyth: #4bb07c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a1024; --bg-2: #101834; --surface: #1a1f3a; --surface-2: #222848;
+  --fg: #ecebf5; --muted: #a9aecb; --line: #2b3358; --gold: #e8bf62; --gold-soft: #5a4716;
+  --ink-on-gold: #1a1405; --header-bg: rgba(10,16,36,.92); --shadow: 0 12px 34px rgba(0,0,0,.45);
+    --glow1: rgba(100,76,200,.34); --glow2: rgba(30,90,180,.3); --glow3: rgba(214,160,64,.16); --fog: rgba(150,170,235,.07);
+  --gryf: #d2604d; --raven: #6f93dd; --huff: #e0b23c; --slyth: #4bb07c;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; cursor: auto; cursor: var(--cur); }
+a, button, .card, .video { cursor: pointer; cursor: var(--cur-hover); }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 19px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--header-bg); }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1120px; margin-inline: auto; }
+.bleed { margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
+
+/* header */
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--header-bg); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-inline: max(16px, env(safe-area-inset-left, 0px));
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; text-decoration: none; white-space: nowrap; }
+.brand b { color: var(--gold); }
+nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+nav::-webkit-scrollbar { display: none; }
+nav a { text-decoration: none; padding: 8px 12px; border-radius: 999px; font-size: .95rem; color: var(--muted); white-space: nowrap; }
+nav a:hover { color: var(--fg); }
+nav a[aria-current="true"] { color: var(--ink-on-gold); background: var(--gold-soft); }
+:root[data-theme="dark"] nav a[aria-current="true"] { color: var(--gold); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) nav a[aria-current="true"] { color: var(--gold); } }
+.progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--gold); }
+
+/* hero */
+.hero { position: relative; }
+.hero img { width: 100%; aspect-ratio: 1380 / 752; object-fit: cover; }
+.hero-copy { padding-block: 28px 8px; text-align: left; }
+.hero-copy h1 { font-size: clamp(2rem, 5vw, 3.6rem); }
+.hero-copy h1 em { font-style: normal; color: var(--gold); }
+.hero-copy p { max-width: 62ch; margin-top: 14px; color: var(--muted); font-size: 1.15rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.btn { display: inline-block; text-decoration: none; padding: 12px 22px; border-radius: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1rem; border: 2px solid var(--gold); }
+.btn.solid { background: var(--gold); color: var(--ink-on-gold); }
+:root[data-theme="light"] .btn.solid { color: #fff; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .btn.solid { color: #fff; } }
+.btn.ghost { color: var(--gold); }
+.btn:hover { transform: translateY(-2px); }
+.btn { transition: transform .15s ease; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 1rem; }
+.facts b { font-family: var(--font-display); color: var(--fg); font-size: 1.3rem; margin-right: 6px; }
+
+/* sections */
+section { padding-block: 72px 8px; }
+.eyebrow { font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+.sec-head h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); max-width: 22ch; }
+.sec-head p { margin-top: 12px; color: var(--muted); max-width: 60ch; }
+.sec-head { margin-bottom: 32px; }
+
+/* faculty */
+.faculty { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; }
+.faculty img { border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.faculty p + p { margin-top: 14px; }
+.faculty .lead { font-size: 1.25rem; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.pill { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: .92rem; color: var(--muted); background: var(--surface); }
+
+/* students */
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.card {
+  --house: var(--gryf);
+  appearance: none; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  background: var(--surface); border: 2px solid var(--house); border-radius: 14px; padding: 0; overflow: hidden;
+  display: flex; flex-direction: column; box-shadow: var(--shadow);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover { transform: translateY(-6px); }
+.card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; background: var(--bg-2); }
+.card .meta { padding: 14px 16px 16px; display: grid; gap: 6px; border-top: 4px solid var(--house); }
+.card h3 { font-size: 1.35rem; }
+.card .role { color: var(--muted); font-size: .98rem; line-height: 1.3; }
+.house { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: var(--house); }
+.house::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--house); }
+.card .more { margin-top: 4px; font-size: .9rem; color: var(--gold); font-weight: 700; }
+.h-gryf { --house: var(--gryf); } .h-raven { --house: var(--raven); } .h-huff { --house: var(--huff); } .h-slyth { --house: var(--slyth); }
+
+/* dialog */
+dialog {
+  border: 2px solid var(--house, var(--gold)); border-radius: 16px; padding: 0; color: var(--fg); background: var(--surface);
+  width: min(920px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-shadow: 0 30px 80px rgba(0,0,0,.55);
+}
+dialog::backdrop { background: rgba(5,8,20,.72); }
+.dlg { display: grid; grid-template-columns: 300px minmax(0, 1fr); max-height: calc(100dvh - 28px); }
+.dlg-pic { background: var(--bg-2); padding: 20px; display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
+.dlg-pic img { width: 100%; border-radius: 10px; }
+.dlg-body { padding: 26px 28px 24px; overflow-y: auto; min-width: 0; }
+.dlg-body h3 { font-size: 1.8rem; }
+.dlg-body .role { color: var(--gold); font-family: var(--font-display); font-weight: 700; margin: 4px 0 18px; }
+.dlg dl { margin: 0; display: grid; gap: 12px; }
+.dlg dt { font-family: var(--font-display); font-weight: 700; color: var(--gold); font-size: .95rem; letter-spacing: .04em; }
+.dlg dd { margin: 0; }
+.smart { margin-top: 20px; padding: 16px 18px; border-radius: 10px; background: var(--surface-2); border-left: 4px solid var(--house, var(--gold)); }
+.smart b { display: block; font-family: var(--font-display); color: var(--gold); margin-bottom: 6px; }
+.dlg-nav { display: flex; gap: 8px; margin-top: auto; }
+.dlg-nav button, .x { appearance: none; font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 8px; padding: 8px 12px; }
+.dlg-nav button { flex: 1; font-size: .9rem; }
+.dlg-nav button:hover, .x:hover { border-color: var(--gold); }
+.x { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; padding: 0; font-size: 1.4rem; line-height: 1; z-index: 2; }
+
+/* goals */
+.goals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.goal { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.goal h3 { font-size: 1.15rem; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.goal h3::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--house); flex: none; }
+.goal p { font-size: 1rem; color: var(--fg); }
+
+/* generic trio */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.quad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+.panel h3 { font-size: 1.3rem; margin-bottom: 10px; }
+.panel .tag { display: block; font-family: var(--font-display); font-weight: 700; color: var(--gold); font-size: .95rem; margin-bottom: 8px; letter-spacing: .04em; }
+.panel p { color: var(--muted); }
+.big-quote { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2.1rem); line-height: 1.25; max-width: 30ch; margin-bottom: 28px; }
+.big-quote em { font-style: normal; color: var(--gold); }
+.note { margin-top: 22px; color: var(--muted); max-width: 70ch; }
+
+/* council */
+.council figure { margin: 0; }
+.council img { width: 100%; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.council figcaption { margin-top: 12px; color: var(--muted); font-size: 1rem; }
+
+/* finale */
+.finale { padding-top: 72px; }
+.finale img { width: 100%; border-radius: 14px; box-shadow: var(--shadow); }
+footer { padding-block: 28px 56px; color: var(--muted); font-size: .92rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer a { color: var(--gold); font-weight: 700; }
+
+/* magic layer */
+main, .foot { position: relative; z-index: 1; }
+#sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  background:
+    radial-gradient(65% 55% at 12% 0%, var(--glow1), transparent 72%),
+    radial-gradient(55% 50% at 92% 38%, var(--glow2), transparent 72%),
+    radial-gradient(80% 45% at 50% 108%, var(--glow3), transparent 72%); }
+#sky i { position: absolute; width: 70vmax; height: 34vmax; border-radius: 50%; filter: blur(60px);
+  background: radial-gradient(closest-side, var(--fog), transparent); animation: drift 70s linear infinite alternate; }
+#sky i:nth-child(1) { left: -20vmax; top: 18vh; }
+#sky i:nth-child(2) { right: -25vmax; top: 58vh; animation-duration: 95s; animation-direction: alternate-reverse; }
+@keyframes drift { from { transform: translateX(-8vw); } to { transform: translateX(14vw); } }
+#bgc, #fxc { position: fixed; inset: 0; pointer-events: none; }
+#bgc { z-index: 0; }
+#fxc { z-index: 19; }
+#flyers { position: fixed; inset: 0; z-index: 18; pointer-events: none; overflow: hidden; }
+.flyer { position: absolute; left: 0; top: 0; will-change: transform; }
+.flyer svg { display: block; overflow: visible; }
+.owl { width: clamp(96px, 12vw, 150px); filter: drop-shadow(0 0 9px rgba(255,214,120,.5)) drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+.owl .ob { fill: var(--owl); stroke: var(--owl-stroke); stroke-width: 1; stroke-linejoin: round; }
+.owl .wl { transform-origin: 58px 38px; animation: flap .5s ease-in-out infinite alternate; }
+@keyframes flap { from { transform: rotate(-20deg); } to { transform: rotate(14deg); } }
+.letter { width: clamp(38px, 4.5vw, 56px); filter: drop-shadow(0 0 8px rgba(255,214,120,.55)) drop-shadow(0 3px 4px rgba(0,0,0,.3)); }
+.broom { width: clamp(120px, 15vw, 190px); filter: drop-shadow(0 0 10px rgba(255,200,90,.6)) drop-shadow(0 3px 4px rgba(0,0,0,.4)); }
+.broom.flip svg { transform: scaleX(-1); }
+
+/* video */
+.video-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 40px; align-items: center; }
+.video { background: #1a0a0c; position: relative; display: block; aspect-ratio: 507 / 627; border-radius: 16px; overflow: hidden; border: 2px solid var(--gold); box-shadow: var(--shadow), 0 0 40px rgba(232,191,98,.18); }
+.video img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,12,30,.75), rgba(8,12,30,.1) 55%); }
+.play { position: absolute; z-index: 1; left: 50%; top: 54%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--gold); color: var(--ink-on-gold); display: grid; place-items: center; box-shadow: 0 0 0 8px rgba(232,191,98,.28); transition: transform .2s ease; }
+.video:hover .play { transform: scale(1.1); }
+.play svg { width: 30px; height: 30px; margin-left: 4px; fill: currentColor; }
+.video .cap { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 14px; color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
+@media (max-width: 760px) { .video-box { grid-template-columns: 1fr; } .video { max-width: 300px; } }
+@media (prefers-reduced-motion: reduce) { #sky i { animation: none; } .owl .wl { animation: none; } }
+
+.rise { transform: translateY(18px); transition: transform .6s ease; }
+.rise.in { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { transform: none; transition: none; }
+  .card, .btn { transition: none; }
+  .card:hover, .btn:hover { transform: none; }
+}
+
+@media (max-width: 960px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trio { grid-template-columns: 1fr; }
+  .faculty { grid-template-columns: 1fr; }
+  .dlg { grid-template-columns: 1fr; overflow-y: auto; }
+  .dlg-pic { flex-direction: row; align-items: center; padding: 16px 60px 16px 16px; }
+  .dlg-pic img { width: 120px; flex: none; }
+  .dlg-pic .dlg-nav { margin-left: auto; margin-top: 0; flex-direction: column; }
+  .dlg-body { overflow: visible; padding: 20px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 18px; }
+  .goals, .quad { grid-template-columns: 1fr; }
+  .brand span { display: none; }
+  section { padding-top: 56px; }
+}
+@media (max-width: 420px) { .cards { gap: 12px; } .card .meta { padding: 10px 12px 12px; } .card h3 { font-size: 1.15rem; } }
+body { margin: 0; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"><i></i><i></i></div>
+<canvas id="bgc" aria-hidden="true"></canvas>
+<div id="flyers" aria-hidden="true"></div>
+<canvas id="fxc" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>🦉</b> Факультет <span>Котів та Кодів</span></a>
+    <nav aria-label="Розділи">
+      <a href="#faculty">Факультет</a>
+      <a href="#students">Студенти</a>
+      <a href="#goals">SMART-цілі</a>
+      <a href="#values">Цінності</a>
+      <a href="#council">Консиліум</a>
+      <a href="#video">Відео</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main id="top">
+  <div class="hero bleed">
+    <img src="img/hero.webp" width="1600" height="872" alt="Нічний замок над озером, на вежі сяє герб GoIT. Напис: «Гаррі Поттер та В'язень SQL»" fetchpriority="high">
+  </div>
+  <div class="wrap hero-copy">
+    <h1>Факультет <em>Котів</em> та <em>Кодів</em></h1>
+    <p>Вісім студентів курсу Data Analytics, які прийшли з банків, армії, рекрутингу, фінтеху та ресторанів. У кожного своя історія, своя суперсила й свій кіт.</p>
+    <div class="actions">
+      <a class="btn solid" href="#students">Познайомитися зі студентами</a>
+      <a class="btn ghost" href="#goals">Наші SMART-цілі</a>
+    </div>
+    <div class="facts">
+      <span><b>8</b>студентів</span>
+      <span><b>3</b>проєкти в портфоліо в кожного</span>
+      <span><b>2027</b>рік, коли ми забираємо кубок</span>
+    </div>
+  </div>
+
+  <section id="faculty" class="wrap">
+    <div class="faculty">
+      <div class="rise">
+        <p class="eyebrow">Ласкаво просимо</p>
+        <h2 style="font-size:clamp(1.7rem,3.6vw,2.6rem)">Зустрічайте учнів Факультету Котів та Кодів</h2>
+        <p class="lead" style="margin-top:16px">Ми навчаємося разом, допомагаємо одне одному й не боїмося великих таблиць та загадкових цифр.</p>
+        <p style="color:var(--muted)">Замість класичного Гоґвортсу в нас стіл із ноутбуками, SQL-запити замість заклинань і хоча б один кіт у кадрі на кожному дзвінку.</p>
+        <div class="pills">
+          <span class="pill">SQL</span><span class="pill">Excel / Google Sheets</span><span class="pill">Power BI</span><span class="pill">Python</span><span class="pill">AI-інструменти</span>
+        </div>
+      </div>
+      <img class="rise" src="img/hall.webp" width="1400" height="788" alt="Велика зала зі свічками, синіми прапорами з котом у капелюсі та студентами за довгими столами з ноутбуками" loading="lazy">
+    </div>
+  </section>
+
+  <section id="students" class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow">Магістри факультету</p>
+      <h2>Вісім магістрів, вісім історій</h2>
+      <p>Натисніть на картку, щоб прочитати історію, досвід, суперсилу й SMART-ціль студента. Колір рамки показує дім.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="goals" class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow">SMART-цілі студентів</p>
+      <h2>Що кожен із нас хоче отримати від курсу</h2>
+    </div>
+    <div class="goals" id="goalList"></div>
+  </section>
+
+  <section class="wrap" id="diversity">
+    <div class="sec-head rise">
+      <p class="eyebrow">Різноманітність досвіду</p>
+      <h2>Різні покоління, країни та індустрії</h2>
+      <p>Поєднання різних поколінь, локацій (Україна та закордон) і професійних індустрій.</p>
+    </div>
+    <div class="trio">
+      <article class="panel rise"><h3>Фінанси, банки та бізнес</h3><p>Валютний нагляд, KYC/AML і ЗЕД (Олена), фінанси та банки (Марина), лізинг і власний бізнес (Дмитро), бухгалтерія (Юлія), фінтех (Артем).</p></article>
+      <article class="panel rise"><h3>Управління, безпека та люди</h3><p>Військовий офіцер (Дмитро), кар'єрне консультування в GoIT (Марина), HR і міжнародний рекрутинг (Вероніка), сервіс за кордоном (Анна, Артур).</p></article>
+      <article class="panel rise"><h3>Технічний фундамент</h3><p>Університетська база даних (Анна), створення AI-автоматизацій (Дмитро), корпоративні реєстри й банківські системи (Олена).</p></article>
+    </div>
+  </section>
+
+  <section class="wrap" id="shared">
+    <div class="sec-head rise">
+      <p class="eyebrow">Спільні цілі</p>
+      <h2>Куди ми йдемо разом</h2>
+    </div>
+    <div class="trio">
+      <article class="panel rise"><span class="tag">Інструменти</span><h3>Опанувати сучасний аналітичний стек</h3><p>Впевнено освоїти Excel/Google Sheets, SQL, Power BI, Python та AI-інструменти для автоматизації рутини й глибокої роботи з великими даними.</p></article>
+      <article class="panel rise"><span class="tag">Практика</span><h3>Сформувати сильне практичне портфоліо</h3><p>Створити щонайменше 3 реальні аналітичні проєкти, навчитися будувати зрозумілі дашборди й успішно завершити навчання.</p></article>
+      <article class="panel rise"><span class="tag">Кар'єра</span><h3>Вийти на новий кар'єрний рівень</h3><p>Реалізувати себе на позиціях Data Analyst, Risk / Compliance Data Analyst у фінтеху, банках, мілтеху або міжнародних компаніях із гнучким форматом роботи та гідною винагородою.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap" id="values">
+    <div class="sec-head rise">
+      <p class="eyebrow">Цінності нашого факультету</p>
+      <h2>На чому тримається команда</h2>
+    </div>
+    <div class="quad">
+      <article class="panel rise"><h3>Взаємопідтримка без осуду</h3><p>Готовність підставити плече, пояснити складний матеріал у комфортному темпі, поділитися досвідом і підтримати у скрутну хвилину (навіть контактом ветеринара).</p></article>
+      <article class="panel rise"><h3>Системність і відповідальність</h3><p>Доведення складних задач до кінця, ретельність у деталях і повага до спільного результату.</p></article>
+      <article class="panel rise"><h3>Практична користь і бізнес-логіка</h3><p>Фокус не просто на вивченні коду чи формул, а на розумінні реальної суті процесів, які стоять за цифрами.</p></article>
+      <article class="panel rise"><h3>Тепло та людяність</h3><p>Нас об'єднує щира любов до котів і тварин, тож у команді панує атмосфера турботи, спокою й позитиву навіть у найнапруженіші тижні.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap" id="usp">
+    <div class="sec-head rise">
+      <p class="eyebrow">Унікальність команди</p>
+    </div>
+    <p class="big-quote rise">«Аналітики з бойовим і фінансовим гартом, <em>бізнес-мисленням</em> та поглядом 360°»</p>
+    <div class="trio">
+      <article class="panel rise"><span class="tag">1</span><h3>Експертиза реального сектору</h3><p>Ми знаємо, як працюють гроші, фінансовий лізинг, міжнародні контракти, клієнтський сервіс і кризові рішення зсередини.</p></article>
+      <article class="panel rise"><span class="tag">2</span><h3>Внутрішня кар'єрна та HR-підтримка</h3><p>У складі команди є професійні кар'єрний консультант і рекрутер, тож ми з першого дня орієнтуємо проєкти на реальні вимоги ринку праці.</p></article>
+      <article class="panel rise"><span class="tag">3</span><h3>Особливий командний дух і талісман</h3><p>Наш офіційний талісман — кіт, адже спільна любов до котів згуртувала команду. Ми поєднуємо гострий «нічний» зір на аномалії в даних, м'яку комунікацію та стійкість до дедлайнів.</p></article>
+    </div>
+    <p class="note rise">На відміну від команд, які сприймають дані лише як абстрактні таблиці, ми поєднуємо реальний досвід управління ризиками, бізнес-процесами та людьми.</p>
+  </section>
+
+  <section class="wrap council" id="council">
+    <div class="sec-head rise">
+      <p class="eyebrow">Магічний консиліум</p>
+      <h2>Уся команда на одному екрані</h2>
+    </div>
+    <figure class="rise">
+      <img src="img/team.webp" width="1600" height="790" alt="Скріншот відеозустрічі: вісім усміхнених студентів, у Дмитра на руках сіра кішка" loading="lazy">
+      <figcaption>Артур, Олена, Дмитро, Марина, Вероніка, Юлія, Анна та Артем на одному з наших дзвінків.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap" id="video">
+    <div class="video-box">
+      <div class="rise">
+        <p class="eyebrow">Магія факультету</p>
+        <h2 style="font-size:clamp(1.7rem,3.6vw,2.6rem)">Відео про наш факультет</h2>
+        <p style="margin-top:14px;color:var(--muted);max-width:46ch">Коротке відео від команди. YouTube не показується всередині сторінки, тому відео відкриється в новій вкладці.</p>
+        <div class="actions"><a class="btn solid" href="https://www.youtube.com/shorts/IThEAdLHHrs" target="_blank" rel="noopener">Дивитися на YouTube</a></div>
+      </div>
+      <a class="video rise" href="https://www.youtube.com/shorts/IThEAdLHHrs" target="_blank" rel="noopener" aria-label="Дивитися відео про факультет на YouTube">
+        <img src="img/snape.webp" width="507" height="627" alt="Кадр із відео: чорнявий чоловік у чорному шкіряному одязі на тлі червоного танцювального залу" loading="lazy">
+        <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg></span>
+        <span class="cap">Магія факультету</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap finale" id="thanks">
+    <img class="rise" src="img/finale.webp" width="1400" height="788" alt="Замок над озером і напис «Дякуємо за увагу! Ваші переможці кубку Гоґвортсу 2027 року!»" loading="lazy">
+  </section>
+</main>
+
+<div class="wrap foot">
+  <footer>
+    <span>Факультет Котів та Кодів. Ілюстрації та частина текстів створені за допомогою штучного інтелекту. Самолікування може бути шкідливим для вашого здоров'я.</span>
+    <a href="#top">Нагору ↑</a>
+  </footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dName">
+  <button class="x" id="dClose" aria-label="Закрити">×</button>
+  <div class="dlg">
+    <div class="dlg-pic">
+      <img id="dImg" src="" alt="">
+      <div class="dlg-nav"><button id="dPrev" type="button">← Попередній</button><button id="dNext" type="button">Наступний →</button></div>
+    </div>
+    <div class="dlg-body">
+      <span class="house" id="dHouse"></span>
+      <h3 id="dName"></h3>
+      <p class="role" id="dRole"></p>
+      <dl id="dList"></dl>
+      <div class="smart"><b>SMART-ціль</b><span id="dSmart"></span></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const HOUSES = { gryf: "Грифіндор", raven: "Рейвенклов", huff: "Гафелпаф", slyth: "Слизерин" };
+const P = [
+ { id:"artur", name:"Артур", role:"Магістр даних та зілляваріння", house:"gryf",
+   alt:"Намальований портрет Артура: темноволосий юнак із пухнастим котом на плечі",
+   f:[["Історія","20-річний студент закордоном. Шукає справу до душі та новий досвід у чарівному світі."],["Досвід","Працює на барі в ресторані (магічній таверні), створюючи дивовижні напої."],["Чому IT","Мріє працювати з будь-якої точки світу, захоплюється базами даних та аналізом магічних цифр."],["Мета","Опанувати всі навички для майбутньої професії, бути впевненим у силах та знайти нові знайомства."],["Суперсила","Гнучкість у мисленні та абсолютна урівноваженість у будь-яких штормах."],["Користь","Майже завжди на зв'язку. Готує бомбезну лазанью (якщо завітаєте в гості :3)."],["Майбутнє","Бачить себе у тихому, віддаленому місці, працюючим з дому з пухнастою кішкою на колінах."]],
+   smart:"До завершення навчання впевнено опанувати всі необхідні для майбутньої професії знання та практичні навички, реалізувати 3 проєкти для портфоліо, розширити коло професійних знайомств і протягом 6 місяців після навчання працевлаштуватися за спеціальністю." },
+ { id:"olena", name:"Олена", role:"Магістр ризиків та фінансової аналітики", house:"raven",
+   alt:"Намальований портрет Олени: жінка з кучерявим волоссям спирається на руку, поруч розгорнута книга і золоті монети",
+   f:[["Історія","Фінансист із Києва з багаторічним банківським досвідом і структурним підходом до всього."],["Досвід","Валютний нагляд, KYC/AML, ризик-менеджмент та супровід ЗЕД. Стежить, щоб у фінансах усе було прозоро й без сюрпризів."],["Чому IT","Прагне автоматизувати рутину, говорити з великими даними на «ти» та підсилити банківську експертизу технічними скілами."],["Мета","За 5 місяців опанувати програмування та BI-інструменти, зібрати портфоліо з 3 проєктів і отримати сертифікат."],["Суперсила","Аналітичне мислення та суперзір до деталей. Миттєво знаходить будь-які нестиковки та «червоні прапорці»."],["Користь","Поділиться знаннями з банківської справи й оцінки ризиків, допоможе логічно структурувати складні задачі."],["Майбутнє","Data Analyst, Risk Analyst або AML/Compliance Data Analyst у фінтеху чи банківському секторі."]],
+   smart:"До кінця курсу (за 5 місяців) опанувати навички програмування та BI-інструменти, наочно навчитися будувати зрозумілі дашборди й швидко знаходити аномалії там, де їх не видно неозброєним оком. Зібрати портфоліо з 3 аналітичних проєктів, успішно скласти всі домашні завдання та отримати сертифікат." },
+ { id:"dmytro", name:"Дмитро", role:"Магістр автоматизації та стратегії", house:"huff",
+   alt:"Намальований портрет Дмитра: чоловік в окулярах тримає на руках сірого кота",
+   f:[["Історія","38 років, любить подорожі, тварин і цікаву літературу. Зацікавився IT з появою AI та вже пробував створювати автоматизації."],["Досвід","У минулому військовий офіцер, фахівець із фінансового лізингу та власник власного бізнесу."],["Чому IT","Ідеально підходить під склад мислення, а також обожнює вирішувати цікаві й нестандартні задачі."],["Мета","Опанувати знання та навички, необхідні для роботи на міжнародному ринку."],["Суперсила","Коли розігнався, вже не спинити! Потужний драйв і наполегливість у русі вперед."],["Користь","На старті ще засвоює технічну базу, проте завжди готовий підтримати команду багатим життєвим досвідом."],["Майбутнє","Бачить себе у великій міжнародній компанії."]],
+   smart:"Моя ціль на курсі — за наступні 6 місяців впевнено опанувати базові навички Data Analytics, навчитися працювати з основними інструментами аналізу даних та виконати всі практичні завдання курсу. До кінця навчання хочу створити власний проєкт для портфоліо та підготуватися до пошуку роботи в міжнародній компанії. Для цього планую приділяти навчанню щонайменше 8–10 годин на тиждень, своєчасно виконувати домашні завдання та відпрацьовувати додаткові практичні кейси." },
+ { id:"marina", name:"Марина", role:"Магістр цифрової аналітики", house:"slyth",
+   alt:"Намальований портрет Марини: жінка в окулярах із хвилястим світлим волоссям, за плечем кіт-сфінкс в окулярах",
+   f:[["Історія","Живу у улюбленому місті Рівне. Магістр фінансів, банківський досвід. Завжди шукаю нове."],["Досвід","Працюю кар'єрною консультанткою в GoIT. Тепер разом з вами опановую Data Analytics."],["Чому IT","Захопилася дата-аналітикою в GoIT, побачила перспективу та нову кар'єру. Досить розповідати іншим, час спробувати на собі!"],["Мета","До 2027 р. стати професіоналом з SQL, Excel, Power BI, Python, портфоліо з 3 проєктів."],["Суперсила","Надмірна уважність до деталей, бачу те, що інші пропускають, плюс хороша комунікація та емпатія."],["Користь","Допомагаю розбиратися в складних моментах, шукати нестандартні рішення, ділюся досвідом."],["Майбутнє","Бачу себе Data Analyst, яка не боїться великих таблиць і загадкових цифр."]],
+   smart:"До травня 2027 року хочу пройти шлях від людини, якій просто цікаво, як працюють дані, до спеціаліста, який вміє самостійно з ними працювати. Моя ціль — впевнено опанувати SQL, Excel, Power BI, Python (і не тільки), зібрати портфоліо щонайменше з 3 проєктів і бути готовою до того, щоб наприкінці навчання я могла сказати собі: «Я не просто опанувала сферу — я знайшла те, у чому хочу розвиватися далі»." },
+ { id:"veronika", name:"Вероніка", role:"Магістр рекрутингу та цифрової магії", house:"gryf",
+   alt:"Намальований портрет Вероніки: усміхнена жінка з русявим волоссям, на плечі сидить кошеня",
+   f:[["Історія","Отримала міжнародну кваліфікацію в HR, але шукає більше гнучкості та свободи. Любить цифри, хоча світ IT спочатку трохи лякав!"],["Досвід","Працює в HR, займається рекрутингом (пошуком найкращих чарівників для команд)."],["Чому IT","Бажає заробляти пристойну зарплату, мати гнучкий графік та не залежати від місця роботи, працювати з будь-якого куточка світу."],["Мета","Знайти стабільну роботу із заробітною платою вище середнього рівня."],["Суперсила","Впертість (досягає свого, попри будь-які перешкоди)."],["Користь","Шукає креативний підхід, любить малювати та радо порадить кольорову схему для візуалізації ваших даних!"],["Майбутнє","Поки не знає, куди саме приведе її магічна стежка, але готова до будь-яких пригод."]],
+   smart:"Знайти дистанційну роботу у сфері дата-аналітики із заробітною платою вище середнього рівня до кінця 2027 року." },
+ { id:"yulia", name:"Юлія", role:"Магістр магічних даних", house:"raven",
+   alt:"Намальований портрет Юлії: жінка з довгим темним волоссям у фіолетовій сукні",
+   f:[["Історія","Я з Києва, люблю працювати з цифрами та даними. Працюю з даними та постачальниками. Люблю котиків =)"],["Досвід","Бухгалтер, працюю за іншим напрямком з постачальниками та даними."],["Чому IT","Щоб набути нових навичок, розвиток."],["Мета","Прокачати дзен в аналітиці даних, навчитись працювати з новими інструментами, розвинути професійні можливості."],["Суперсила","Любов до котиків, наполегливість і відповідальність."],["Користь","Завжди можу підтримати та допомогти у складну хвилину."],["Майбутнє","На Мальдівах :D Насправді, здобувши нові знання, підвищити кваліфікацію та застосувати їх на новій кращій посаді. Але одне не забороняє інше )))"]],
+   smart:"Опанувати основні інструменти аналітики даних до кінця курсу, навчитися самостійно використовувати їх на практиці та виконати кілька навчальних проєктів, щоб підвищити свій професійний рівень і впевненість у роботі з даними." },
+ { id:"anna", name:"Анна", role:"Чарівниця баз даних та підтримки", house:"huff",
+   alt:"Намальований портрет Анни: дівчина з довгим каштановим волоссям, поруч стара книга і кришталева куля",
+   f:[["Історія","Почала вивчати комп'ютерні технології в Україні, переїхала за кордон і тепер свідомо шукає свій напрямок для розвитку."],["Досвід","Працює у сфері обслуговування (навчилася відповідальності та роботи з людьми), а в університеті вже мала досвід роботи з базами даних."],["Чому IT","Загальне програмування не приваблює, натомість робота з базами даних та інформацією викликає справжній інтерес."],["Мета","Набути та вдосконалити всі необхідні навички для роботи дата-аналітиком до кінця курсу."],["Суперсила","Уважність до людей та щира відвертість."],["Користь","Завжди готова підтримати інших студентів і прийти на допомогу, коли виникають труднощі."],["Майбутнє","Бачить себе у новій професійній сфері, де застосовує здобуті знання, розвивається та здобуває практичний досвід."]],
+   smart:"До кінця курсу хочу набути та вдосконалити необхідні навички для роботи дата-аналітиком (опанувати SQL, роботу з таблицями та базову візуалізацію даних), опрацювавши 100% матеріалів курсу та виконавши всі практичні завдання, щоб сформувати портфоліо з 2–3 проєктів і бути готовою до пошуку першої роботи після випуску." },
+ { id:"artem", name:"Артем", role:"Магістр магічних фінансів", house:"slyth",
+   alt:"Намальований портрет Артема: короткострижений чоловік підморгує, за плечем кіт-сфінкс в окулярах",
+   f:[["Історія","Вважає вибір університету помилкою і прагне виправити це, опановуючи нову, актуальну професію."],["Досвід","Працює у фінтех-компанії, прагнучи підвищити дохід та можливості."],["Чому IT","Шукає стабільне та перспективне майбутнє."],["Мета","Отримати достатньо знань для впевненого працевлаштування в IT."],["Суперсила","Терплячість."],["Користь","Знає контакти хорошого ветеринара, може поділитися."],["Майбутнє","Сподівається потрапити в мілтех (технології для військових)."]],
+   smart:"Протягом навчання опанувати необхідні знання та практичні навички з Data Analytics, сформувати портфоліо з практичних проєктів і протягом 6 місяців після завершення курсу працевлаштуватися на посаду дата-аналітика у своїй компанії або в MilTech-секторі із заробітною платою від 800 USD на місяць." }
+];
+
+const $ = (s) => document.querySelector(s);
+const cards = $("#cards"), goalList = $("#goalList");
+P.forEach((p, i) => {
+  const b = document.createElement("button");
+  b.className = "card rise h-" + p.house; b.type = "button";
+  b.innerHTML = `<img src="img/${p.id}.webp" alt="${p.alt}" width="560" height="700" loading="lazy"><span class="meta"><span class="house">${HOUSES[p.house]}</span><h3>${p.name}</h3><span class="role">${p.role}</span><span class="more">Читати історію →</span></span>`;
+  b.addEventListener("click", () => openDlg(i, b));
+  cards.appendChild(b);
+  const g = document.createElement("article");
+  g.className = "goal rise h-" + p.house;
+  g.innerHTML = `<h3>${p.name}</h3><p>${p.smart}</p>`;
+  goalList.appendChild(g);
+});
+
+const dlg = $("#dlg"); let cur = 0, opener = null;
+function fill(i) {
+  cur = (i + P.length) % P.length; const p = P[cur];
+  dlg.className = "h-" + p.house;
+  $("#dImg").src = "img/" + p.id + ".webp"; $("#dImg").alt = p.alt;
+  $("#dHouse").textContent = HOUSES[p.house]; $("#dHouse").className = "house";
+  $("#dName").textContent = p.name; $("#dRole").textContent = p.role;
+  $("#dList").innerHTML = p.f.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  $("#dSmart").textContent = p.smart;
+  $(".dlg-body").scrollTop = 0;
+}
+function openDlg(i, el) { opener = el; fill(i); dlg.showModal(); }
+$("#dClose").onclick = () => dlg.close();
+$("#dPrev").onclick = () => fill(cur - 1);
+$("#dNext").onclick = () => fill(cur + 1);
+dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("close", () => { if (opener) opener.focus(); });
+
+/* ---------- чарівний шар: зорі, пил, сови, листи, мітла, паличка ---------- */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mqDark = matchMedia("(prefers-color-scheme: dark)");
+const bgc = $("#bgc"), fxc = $("#fxc"), bctx = bgc.getContext("2d"), fctx = fxc.getContext("2d");
+let W = 0, H = 0, DPR = 1, stars = [], motes = [], shoot = null, dark = true, frameN = 0;
+const sprites = {}, sparks = [], flyers = [];
+const rnd = (a, b) => a + Math.random() * (b - a);
+const readDark = () => { const t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : mqDark.matches; };
+function sprite(rgb) {
+  if (sprites[rgb]) return sprites[rgb];
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const x = c.getContext("2d"), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, `rgba(${rgb},1)`); g.addColorStop(.25, `rgba(${rgb},.5)`); g.addColorStop(1, `rgba(${rgb},0)`);
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64); return (sprites[rgb] = c);
+}
+function resize() {
+  DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+  for (const c of [bgc, fxc]) { c.width = W * DPR; c.height = H * DPR; c.style.width = W + "px"; c.style.height = H + "px"; }
+  bctx.setTransform(DPR, 0, 0, DPR, 0, 0); fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  stars = Array.from({ length: Math.min(220, Math.round(W * H / 9000)) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: rnd(.4, 1.4), ph: rnd(0, 6.28), sp: rnd(.5, 1.6) }));
+  motes = Array.from({ length: Math.min(60, Math.round(W / 22)) }, () => ({ x: Math.random() * W, y: Math.random() * H, z: rnd(.3, 1), r: rnd(5, 14), ph: rnd(0, 6.28), vx: rnd(-.012, .012), vy: rnd(-.02, -.006) }));
+  if (reduce) drawBg(0, 0);
+}
+function drawBg(now, dt) {
+  bctx.clearRect(0, 0, W, H);
+  if (frameN % 30 === 0) dark = readDark();
+  if (dark) {
+    for (const s of stars) {
+      const a = reduce ? .6 : .25 + .6 * (.5 + .5 * Math.sin(now * .001 * s.sp + s.ph));
+      bctx.fillStyle = `rgba(255,248,225,${a})`; bctx.beginPath(); bctx.arc(s.x, s.y, s.r, 0, 6.283); bctx.fill();
+    }
+    if (!reduce) {
+      if (!shoot && Math.random() < .0018) shoot = { x: rnd(W * .2, W), y: rnd(0, H * .35), vx: -rnd(.7, 1.1), vy: rnd(.3, .5), life: 0 };
+      if (shoot) {
+        shoot.x += shoot.vx * dt; shoot.y += shoot.vy * dt; shoot.life += dt;
+        const a = Math.max(0, 1 - shoot.life / 900);
+        const g = bctx.createLinearGradient(shoot.x, shoot.y, shoot.x - shoot.vx * 120, shoot.y - shoot.vy * 120);
+        g.addColorStop(0, `rgba(255,244,200,${a})`); g.addColorStop(1, "rgba(255,244,200,0)");
+        bctx.strokeStyle = g; bctx.lineWidth = 1.6; bctx.beginPath(); bctx.moveTo(shoot.x, shoot.y); bctx.lineTo(shoot.x - shoot.vx * 120, shoot.y - shoot.vy * 120); bctx.stroke();
+        if (shoot.life > 900) shoot = null;
+      }
+    }
+  }
+  const sp = sprite(dark ? "240,196,100" : "170,120,30"), base = dark ? .6 : .38, sy = scrollY;
+  for (const m of motes) {
+    if (!reduce) { m.x += m.vx * dt; m.y += m.vy * dt; }
+    if (m.y < -20) m.y = H + 20;
+    if (m.x < -20) m.x = W + 20; else if (m.x > W + 20) m.x = -20;
+    const yy = ((m.y - sy * m.z * .2) % H + H) % H;
+    bctx.globalAlpha = base * (reduce ? .8 : .5 + .5 * Math.sin(now * .0012 + m.ph));
+    bctx.drawImage(sp, m.x + Math.sin(now * .0004 + m.ph) * 10 * m.z, yy, m.r * 2 * m.z, m.r * 2 * m.z);
+  }
+  bctx.globalAlpha = 1;
+}
+function emit(x, y, n = 1, spd = .04) {
+  if (reduce) return;
+  for (let i = 0; i < n; i++) { if (sparks.length > 320) sparks.shift(); sparks.push({ x, y, vx: rnd(-spd, spd), vy: rnd(-spd, spd * .6) + .02, t: 0, max: rnd(500, 1100), s: rnd(8, 16) }); }
+}
+function drawFx(dt) {
+  fctx.clearRect(0, 0, W, H); fctx.globalCompositeOperation = "lighter";
+  const sp = sprite("255,214,120");
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const s = sparks[i]; s.t += dt; if (s.t > s.max) { sparks.splice(i, 1); continue; }
+    s.x += s.vx * dt; s.y += s.vy * dt;
+    const a = 1 - s.t / s.max; fctx.globalAlpha = a; const sz = s.s * (.4 + .6 * a);
+    fctx.drawImage(sp, s.x - sz / 2, s.y - sz / 2, sz, sz);
+  }
+  fctx.globalAlpha = 1; fctx.globalCompositeOperation = "source-over";
+}
+
+const ENV_SVG = `<svg viewBox="0 0 60 42" aria-hidden="true"><rect x="2" y="3" width="56" height="36" rx="3" fill="#f3e8cb" stroke="#b99b55" stroke-width="1.5"/><path d="M3 5L30 24L57 5" fill="none" stroke="#b99b55" stroke-width="1.5"/><circle cx="30" cy="24" r="6" fill="#8c1f1f" stroke="#e8bf62" stroke-width="1.2"/><path d="M27.5 24h5M30 21.5v5" stroke="#e8bf62" stroke-width="1"/></svg>`;
+const WING = `<path class="ob" d="M57 36C46 24 28 18 6 24L1 27L9 29L3 33L12 34L7 39L17 39L13 45L24 43L24 49C36 46 47 50 56 58Z"/><path d="M52 38C40 30 26 28 12 31M50 44C38 38 26 37 16 39M50 50C40 45 32 45 25 46" fill="none" stroke="#7a6535" stroke-opacity=".4" stroke-width="1"/>`;
+const OWL_SVG = `<svg class="owl" viewBox="0 0 140 100" aria-hidden="true"><g class="wl">${WING}</g><g transform="translate(140 0) scale(-1 1)"><g class="wl">${WING}</g></g><path class="ob" d="M70 34C54 34 52 56 58 68C62 76 78 76 82 68C88 56 86 34 70 34Z"/><path d="M62 48h3M68 52h3M75 47h3M64 58h3M72 60h3M79 55h2M66 67h3M75 68h3" stroke="#7a6535" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/><circle class="ob" cx="70" cy="26" r="14"/><circle cx="64.5" cy="26" r="4.6" fill="#f7efd6"/><circle cx="75.5" cy="26" r="4.6" fill="#f7efd6"/><circle cx="64.5" cy="26" r="2.5" fill="#e8a317"/><circle cx="75.5" cy="26" r="2.5" fill="#e8a317"/><circle cx="64.5" cy="26" r="1.1" fill="#161208"/><circle cx="75.5" cy="26" r="1.1" fill="#161208"/><path d="M68.3 30h3.4L70 34.5Z" fill="#d9a441"/><path d="M63 74v6M77 74v6" stroke="#b79b4e" stroke-width="2" stroke-linecap="round"/><g transform="translate(55 76) scale(.5)">${ENV_SVG.replace(/<\/?svg[^>]*>/g, "")}</g></svg>`;
+const BROOM_SVG = `<svg viewBox="0 0 200 44" aria-hidden="true"><path d="M2 30Q10 14 54 20T196 12" fill="none" stroke="#6b4423" stroke-width="5" stroke-linecap="round"/><path d="M2 30Q10 14 54 20T196 12" fill="none" stroke="#e8bf62" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"/><path d="M58 20C40 6 14 6 4 14C14 18 14 28 4 34C16 40 40 36 58 24Z" fill="#9b7a38" stroke="#4c3414" stroke-width="1.2"/><path d="M14 14L52 21M10 22L54 22M14 31L52 24" stroke="#4c3414" stroke-opacity=".7" stroke-width="1"/><rect x="56" y="16" width="7" height="12" rx="2" fill="#e8bf62" stroke="#4c3414" stroke-width="1"/></svg>`;
+
+function addFlyer(html, cls, dur, fn, tail) {
+  const el = document.createElement("div"); el.className = "flyer " + cls; el.innerHTML = html; $("#flyers").appendChild(el);
+  flyers.push({ el, t0: performance.now(), dur, fn, tail, w: 0, h: 0 });
+}
+function spawnOwl() {
+  const dir = Math.random() < .5 ? 1 : -1, y0 = rnd(.14, .55) * H, ph = rnd(0, 6), amp = H * .05;
+  addFlyer(OWL_SVG, "", rnd(15000, 21000), (p) => [dir > 0 ? -120 + p * (W + 240) : W + 120 - p * (W + 240), y0 + Math.sin(p * 9 + ph) * amp, Math.cos(p * 9 + ph) * .1 * dir, 1], (x, y) => [x, y + 36]);
+}
+function spawnLetters() {
+  for (let i = 0; i < 4; i++) setTimeout(() => {
+    const x0 = rnd(.08, .92) * W, sway = rnd(30, 70), ph = rnd(0, 6);
+    addFlyer(ENV_SVG, "letter", rnd(9000, 13000), (p) => [x0 + Math.sin(p * 7 + ph) * sway, H + 60 - p * (H + 160), Math.sin(p * 6 + ph) * .6, p > .85 ? (1 - p) / .15 : 1], (x, y) => [x, y]);
+  }, i * 600);
+}
+function spawnBroom() {
+  const dir = Math.random() < .5 ? 1 : -1, y0 = rnd(.25, .6) * H;
+  addFlyer(BROOM_SVG, "broom" + (dir < 0 ? " flip" : ""), rnd(8000, 11000), (p) => [dir > 0 ? -140 + p * (W + 280) : W + 140 - p * (W + 280), y0 - p * H * .1 + Math.sin(p * 6) * 18, -.1 * dir, 1], (x, y) => [x - dir * 80, y + 4]);
+}
+function drawFlyers(now) {
+  for (let i = flyers.length - 1; i >= 0; i--) {
+    const f = flyers[i]; if (!f.w) { f.w = f.el.offsetWidth; f.h = f.el.offsetHeight; }
+    const p = (now - f.t0) / f.dur;
+    if (p >= 1) { f.el.remove(); flyers.splice(i, 1); continue; }
+    const [x, y, r, o] = f.fn(p);
+    f.el.style.transform = `translate3d(${x - f.w / 2}px,${y - f.h / 2}px,0) rotate(${r}rad)`; f.el.style.opacity = o;
+    if (Math.random() < .55) { const [tx, ty] = f.tail(x, y); emit(tx, ty, 1, .03); }
+  }
+}
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(50, now - last); last = now; frameN++;
+  drawBg(now, dt); drawFlyers(now); drawFx(dt);
+  requestAnimationFrame(frame);
+}
+resize(); addEventListener("resize", resize);
+if (!reduce) {
+  requestAnimationFrame(frame);
+  setTimeout(spawnOwl, 2500);
+  (function next() { setTimeout(() => { if (!document.hidden && flyers.length < 3) { const r = Math.random(); r < .5 ? spawnOwl() : r < .8 ? spawnLetters() : spawnBroom(); } next(); }, rnd(14000, 24000)); })();
+  let lx = 0, ly = 0;
+  addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; if (Math.hypot(e.clientX - lx, e.clientY - ly) > 14) { lx = e.clientX; ly = e.clientY; emit(lx, ly, 1, .03); } }, { passive: true });
+  addEventListener("pointerdown", (e) => emit(e.clientX, e.clientY, 14, .12));
+}
+
+// чарівна паличка замість курсора (кінчик у лівому верхньому куті)
+(function () {
+  const wand = (glow) => `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">${glow ? '<circle cx="5" cy="5" r="6" fill="#e8bf62" fill-opacity=".55"/>' : ""}<path d="M8 8L31 31" stroke="#f3e6c4" stroke-width="6" stroke-linecap="round"/><path d="M8 8L31 31" stroke="#4a2f1a" stroke-width="3" stroke-linecap="round"/><path d="M21 21L25 25" stroke="#e8bf62" stroke-width="3.4" stroke-linecap="round"/><path d="M5 0.5L6.2 3.8L9.5 5L6.2 6.2L5 9.5L3.8 6.2L0.5 5L3.8 3.8Z" fill="#fff6c8" stroke="#e8bf62" stroke-width=".6"/></svg>`;
+  const css = (g, fb) => `url("data:image/svg+xml,${encodeURIComponent(wand(g))}") 5 5, ${fb}`;
+  const r = document.documentElement.style;
+  r.setProperty("--cur", css(false, "auto")); r.setProperty("--cur-hover", css(true, "pointer"));
+})();
+
+// scroll progress
+const bar = $("#progress");
+function onScroll() {
+  const h = document.documentElement; const max = h.scrollHeight - h.clientHeight;
+  bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ")";
+}
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+// active nav + gentle rise (transform only, content is always visible)
+const links = [...document.querySelectorAll("nav a")];
+if ("IntersectionObserver" in window) {
+  const secs = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const so = new IntersectionObserver((es) => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + e.target.id)));
+  }), { rootMargin: "-40% 0px -55% 0px" });
+  secs.forEach(s => so.observe(s));
+  const ro = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); } }), { threshold: 0.08 });
+  document.querySelectorAll(".rise").forEach(el => ro.observe(el));
+} else { document.querySelectorAll(".rise").forEach(el => el.classList.add("in")); }
+</script>
+</body>
+</html>
